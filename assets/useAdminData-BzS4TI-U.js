@@ -1,0 +1,1 @@
+import{I as e,P as t,_ as n,t as r,z as i}from"./index-B9-9mzAS.js";var a=i(e(),1);function o(e,i){let{logout:o}=t(),s=r(e,i);return(0,a.useEffect)(()=>{s.error instanceof n&&s.error.status===401&&o()},[s.error,o]),s}export{o as t};

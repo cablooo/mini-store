@@ -14,11 +14,11 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
-      <button aria-label="Close" className="animate-fade absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="animate-rise relative max-h-[94dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 sm:rounded-3xl sm:p-8">
+      <button aria-label="Close" className="animate-fade absolute inset-0 bg-ink/40 backdrop-blur-[3px]" onClick={onClose} />
+      <div className="animate-rise relative max-h-[94dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-line bg-shell p-6 sm:rounded-3xl sm:p-8">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-serif text-4xl">{title}</h2>
-          <button onClick={onClose} className="grid size-10 place-items-center rounded-full hover:bg-raised" aria-label="Close">
+          <h2 className="font-serif text-3xl font-[400] tracking-[-0.02em]">{title}</h2>
+          <button onClick={onClose} className="grid size-10 place-items-center rounded-full border border-line transition hover:border-ink" aria-label="Close">
             <X className="size-5" />
           </button>
         </div>

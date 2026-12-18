@@ -4,7 +4,7 @@ import { ArrowLeft, Check, CreditCard, Lock, Tag } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
-import { ProductArt } from '../components/ProductArt';
+import { ProductImage } from '../components/ProductImage';
 import { Button, Empty, Field, Price } from '../components/ui';
 import { cardBrand, expiryValid, formatCardNumber, formatExpiry, luhnValid } from '../lib/card';
 import { cx, fieldClass } from '../lib/cx';
@@ -126,7 +126,7 @@ export default function Checkout() {
     return (
       <div className="mx-auto max-w-2xl px-5 py-20">
         <Empty title="Your cart is empty.">
-          <Link to="/" className="text-kiln hover:underline">
+          <Link to="/" className="text-cobalt hover:underline">
             Browse the collection
           </Link>
         </Empty>
@@ -136,12 +136,12 @@ export default function Checkout() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-10 lg:px-8">
-      <Link to="/" className="mb-8 inline-flex items-center gap-2 text-sm text-dust hover:text-bone">
+      <Link to="/" className="mb-8 inline-flex items-center gap-2 text-sm text-umber hover:text-ink">
         <ArrowLeft className="size-4" /> Continue shopping
       </Link>
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div>
-          <h1 className="font-serif text-6xl">Checkout</h1>
+          <h1 className="font-serif text-4xl leading-none font-[400] tracking-[-0.025em] md:text-5xl">Checkout</h1>
 
           <ol className="mt-8 flex items-center gap-3">
             {STEPS.map((label, i) => (
@@ -152,14 +152,14 @@ export default function Checkout() {
                   onClick={() => setStep(i as Step)}
                   className={cx(
                     'flex items-center gap-2 text-sm transition',
-                    i === step ? 'text-bone' : i < step ? 'text-sage hover:text-bone' : 'text-dust/60',
+                    i === step ? 'text-ink' : i < step ? 'text-celadon hover:text-ink' : 'text-umber/60',
                   )}
                 >
                   <span
                     className={cx(
                       'grid size-7 place-items-center rounded-full border font-mono text-xs',
-                      i === step && 'border-kiln bg-kiln text-night',
-                      i < step && 'border-sage',
+                      i === step && 'border-ink bg-ink text-paper',
+                      i < step && 'border-celadon',
                       i > step && 'border-line',
                     )}
                   >
@@ -176,13 +176,13 @@ export default function Checkout() {
             {step === 0 && (
               <div className="animate-rise space-y-8">
                 <fieldset className="grid gap-5 sm:grid-cols-2">
-                  <legend className="mb-5 font-serif text-3xl">Contact</legend>
+                  <legend className="mb-5 font-serif text-3xl font-[400] tracking-[-0.02em]">Contact</legend>
                   <Field label="Full name" autoComplete="name" className="sm:col-span-2" {...bind('name')} />
                   <Field label="Email" type="email" autoComplete="email" {...bind('email')} />
                   <Field label="Phone" type="tel" autoComplete="tel" placeholder="+966 5x xxx xxxx" {...bind('phone')} />
                 </fieldset>
                 <fieldset className="grid gap-5 sm:grid-cols-2">
-                  <legend className="mb-5 font-serif text-3xl">Shipping address</legend>
+                  <legend className="mb-5 font-serif text-3xl font-[400] tracking-[-0.02em]">Shipping address</legend>
                   <Field label="Street address" autoComplete="street-address" className="sm:col-span-2" {...bind('address')} />
                   <Field label="City" autoComplete="address-level2" {...bind('city')} />
                   <Field label="Postal code" autoComplete="postal-code" {...bind('postalCode')} />
@@ -192,7 +192,7 @@ export default function Checkout() {
 
             {step === 1 && (
               <fieldset className="animate-rise space-y-3">
-                <legend className="mb-5 font-serif text-3xl">Delivery</legend>
+                <legend className="mb-5 font-serif text-3xl font-[400] tracking-[-0.02em]">Delivery</legend>
                 {(Object.keys(DELIVERY_OPTIONS) as DeliveryId[]).map((id) => {
                   const opt = DELIVERY_OPTIONS[id];
                   const price = computeTotals(cart.items, id, promo).shipping;
@@ -201,7 +201,7 @@ export default function Checkout() {
                       key={id}
                       className={cx(
                         'flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition',
-                        delivery === id ? 'border-kiln bg-kiln/5' : 'border-line hover:border-dust',
+                        delivery === id ? 'border-ink bg-shell ring-1 ring-ink' : 'border-line bg-shell hover:border-umber',
                       )}
                     >
                       <input
@@ -210,19 +210,19 @@ export default function Checkout() {
                         value={id}
                         checked={delivery === id}
                         onChange={() => setDelivery(id)}
-                        className="size-4 accent-[var(--color-kiln)]"
+                        className="size-4 accent-[var(--color-ink)]"
                       />
                       <span className="flex-1">
                         <span className="block font-medium">{opt.label}</span>
-                        <span className="text-sm text-dust">{opt.eta}</span>
+                        <span className="text-sm text-umber">{opt.eta}</span>
                       </span>
                       <span className="font-mono text-sm">{price === 0 ? 'Free' : formatPrice(price)}</span>
                     </label>
                   );
                 })}
-                <p className="pt-2 text-sm text-dust">
+                <p className="pt-2 text-sm text-umber">
                   Shipping to {form.address}, {form.city} {form.postalCode}.{' '}
-                  <button type="button" className="text-kiln hover:underline" onClick={() => setStep(0)}>
+                  <button type="button" className="text-cobalt hover:underline" onClick={() => setStep(0)}>
                     Change
                   </button>
                 </p>
@@ -231,14 +231,14 @@ export default function Checkout() {
 
             {step === 2 && (
               <fieldset className="animate-rise grid gap-5 sm:grid-cols-2">
-                <legend className="mb-2 flex w-full items-center justify-between font-serif text-3xl">Payment</legend>
-                <div className="flex items-start gap-3 rounded-xl border border-butter/30 bg-butter/5 p-4 text-sm text-butter sm:col-span-2">
+                <legend className="mb-2 flex w-full items-center justify-between font-serif text-3xl font-[400] tracking-[-0.02em]">Payment</legend>
+                <div className="flex items-start gap-3 rounded-xl border border-line bg-sand/60 p-4 text-sm text-ink sm:col-span-2">
                   <CreditCard className="mt-0.5 size-4 shrink-0" />
                   <p>
                     Payments are simulated — no card is charged and the number never leaves your browser.{' '}
                     <button
                       type="button"
-                      className="underline underline-offset-2 hover:text-bone"
+                      className="underline underline-offset-2 hover:text-ink"
                       onClick={() =>
                         setForm((f) => ({ ...f, cardNumber: '4242 4242 4242 4242', expiry: '12/30', cvc: '123', cardName: f.name || 'Test Buyer' }))
                       }
@@ -267,7 +267,7 @@ export default function Checkout() {
               </fieldset>
             )}
 
-            {submitError && <p className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">{submitError}</p>}
+            {submitError && <p className="rounded-xl border border-oxide/30 bg-oxide/10 px-4 py-3 text-sm text-oxide">{submitError}</p>}
 
             <div className="flex items-center justify-between gap-4 border-t border-line pt-6">
               {step > 0 ? (
@@ -291,14 +291,14 @@ export default function Checkout() {
         </div>
 
         {/* Summary */}
-        <aside className="h-fit rounded-3xl border border-line bg-surface p-6 lg:sticky lg:top-24">
+        <aside className="h-fit rounded-3xl border border-line bg-shell p-6 lg:sticky lg:top-24">
           <h2 className="label mb-5">Order summary</h2>
           <ul className="space-y-4">
             {cart.items.map((i) => (
               <li key={i.productId} className="flex items-center gap-4">
                 <div className="relative shrink-0">
-                  <ProductArt art={i.art} seed={i.slug} className="size-16 rounded-xl" />
-                  <span className="absolute -end-2 -top-2 grid size-5 place-items-center rounded-full bg-bone font-mono text-[11px] text-night">
+                  <ProductImage art={i.art} seed={i.slug} className="h-[70px] w-14 rounded-md" />
+                  <span className="absolute -end-2 -top-2 grid size-5 place-items-center rounded-full bg-ink font-mono text-[11px] text-paper">
                     {i.quantity}
                   </span>
                 </div>
@@ -310,11 +310,11 @@ export default function Checkout() {
 
           <div className="mt-6 border-t border-line pt-5">
             {promo ? (
-              <div className="flex items-center justify-between rounded-xl bg-sage/10 px-4 py-3 text-sm text-sage">
+              <div className="flex items-center justify-between rounded-xl bg-celadon/10 px-4 py-3 text-sm text-celadon">
                 <span className="inline-flex items-center gap-2">
                   <Tag className="size-4" /> <b className="font-mono">{promo}</b> — {PROMO_CODES[promo].description}
                 </span>
-                <button className="text-dust hover:text-bone" onClick={() => setPromo(null)}>
+                <button className="text-umber hover:text-ink" onClick={() => setPromo(null)}>
                   Remove
                 </button>
               </div>
@@ -336,30 +336,30 @@ export default function Checkout() {
                     Apply
                   </Button>
                 </div>
-                {promoError && <p className="mt-2 text-sm text-danger">{promoError}</p>}
+                {promoError && <p className="mt-2 text-sm text-oxide">{promoError}</p>}
               </div>
             )}
           </div>
 
           <dl className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm">
             <div className="flex justify-between">
-              <dt className="text-dust">Subtotal</dt>
+              <dt className="text-umber">Subtotal</dt>
               <dd>
                 <Price amount={totals.subtotal} />
               </dd>
             </div>
             {totals.discount > 0 && (
-              <div className="flex justify-between text-sage">
+              <div className="flex justify-between text-celadon">
                 <dt>Discount</dt>
                 <dd className="font-mono">−{formatPrice(totals.discount)}</dd>
               </div>
             )}
             <div className="flex justify-between">
-              <dt className="text-dust">Shipping · {DELIVERY_OPTIONS[delivery].label}</dt>
+              <dt className="text-umber">Shipping · {DELIVERY_OPTIONS[delivery].label}</dt>
               <dd className="font-mono">{totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping)}</dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-line pt-4">
-              <dt className="font-serif text-2xl">Total</dt>
+              <dt className="font-serif text-2xl font-[400]">Total</dt>
               <dd>
                 <Price amount={totals.total} className="text-xl" />
               </dd>

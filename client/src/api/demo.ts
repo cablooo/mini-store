@@ -11,7 +11,13 @@ import { computeStats, queryProducts } from '@shared/stats';
 import type { Order, Product } from '@shared/types';
 import { ADMIN_TOKEN_KEY, ApiError, type StoreApi } from './types';
 
-const STORE_KEY = 'kiln.demo.v1';
+// v2: products gained photos, so older saved demo data is reseeded.
+const STORE_KEY = 'kiln.demo.v2';
+try {
+  localStorage.removeItem('kiln.demo.v1');
+} catch {
+  // Storage can be unavailable (private mode); nothing to clean up then.
+}
 
 interface DemoState {
   products: Product[];

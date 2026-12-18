@@ -20,13 +20,13 @@ export function Button({
       {...rest}
       disabled={disabled || loading}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-200 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-40',
+        'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.01em] transition duration-300 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-40',
         size === 'sm' && 'h-9 px-4 text-sm',
         size === 'md' && 'h-11 px-6 text-[15px]',
-        size === 'lg' && 'h-14 px-8 text-base',
-        variant === 'primary' && 'bg-kiln text-night hover:bg-butter',
-        variant === 'outline' && 'border border-line text-bone hover:border-bone',
-        variant === 'ghost' && 'text-dust hover:bg-raised hover:text-bone',
+        size === 'lg' && 'h-14 px-8 text-[15px]',
+        variant === 'primary' && 'bg-ink text-paper hover:bg-cobalt',
+        variant === 'outline' && 'border border-ink/20 text-ink hover:border-ink',
+        variant === 'ghost' && 'text-umber hover:bg-sand hover:text-ink',
         className,
       )}
     >
@@ -45,12 +45,12 @@ export function Field({
 }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string; hint?: string }) {
   const id = useId();
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('space-y-2', className)}>
       <label htmlFor={id} className="label block">
         {label}
       </label>
       <input id={id} aria-invalid={!!error || undefined} className={fieldClass} {...rest} />
-      {error ? <p className="text-sm text-danger">{error}</p> : hint && <p className="text-xs text-dust">{hint}</p>}
+      {error ? <p className="text-sm text-oxide">{error}</p> : hint && <p className="text-xs text-umber">{hint}</p>}
     </div>
   );
 }
@@ -58,7 +58,7 @@ export function Field({
 export function SelectField({ label, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & { label: string }) {
   const id = useId();
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <label htmlFor={id} className="label block">
         {label}
       </label>
@@ -71,19 +71,20 @@ export function SelectField({ label, children, ...rest }: SelectHTMLAttributes<H
 
 export function Price({ amount, compareAt, className }: { amount: number; compareAt?: number | null; className?: string }) {
   return (
-    <span className={cx('font-mono tabular-nums', className)}>
+    <span className={cx('whitespace-nowrap tabular-nums', className)}>
       {formatPrice(amount)}
       {compareAt != null && compareAt > amount && (
-        <s className="ms-2 text-[0.85em] text-dust/70 decoration-dust/60">{formatPrice(compareAt)}</s>
+        <s className="ms-2 text-[0.85em] text-umber/70 decoration-umber/50">{formatPrice(compareAt)}</s>
       )}
     </span>
   );
 }
 
-export function StockNote({ stock }: { stock: number }) {
-  if (stock === 0) return <span className="label !text-danger">Sold out</span>;
-  if (stock <= 5) return <span className="label !text-butter">Only {stock} left</span>;
-  return <span className="label !text-sage">In stock</span>;
+/** Stock status. `quiet` hides the everyday "In stock" state, for dense grids. */
+export function StockNote({ stock, quiet }: { stock: number; quiet?: boolean }) {
+  if (stock === 0) return <span className="label !text-oxide">Sold out</span>;
+  if (stock <= 5) return <span className="label !text-ochre">Only {stock} left</span>;
+  return quiet ? null : <span className="label !text-celadon">In stock</span>;
 }
 
 export function QuantityStepper({
@@ -98,15 +99,15 @@ export function QuantityStepper({
   size?: 'sm' | 'md';
 }) {
   const btn = cx(
-    'grid place-items-center text-dust transition hover:text-bone disabled:opacity-30',
-    size === 'sm' ? 'size-8' : 'size-11',
+    'grid place-items-center rounded-full text-umber transition hover:text-ink disabled:opacity-30',
+    size === 'sm' ? 'size-8' : 'size-12',
   );
   return (
-    <div className="inline-flex items-center rounded-full border border-line">
+    <div className="inline-flex items-center rounded-full border border-line bg-shell">
       <button type="button" className={btn} onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label="Decrease quantity">
         <Minus className="size-3.5" />
       </button>
-      <span className={cx('text-center font-mono tabular-nums', size === 'sm' ? 'w-6 text-sm' : 'w-8')} aria-live="polite">
+      <span className={cx('text-center tabular-nums', size === 'sm' ? 'w-6 text-sm' : 'w-8')} aria-live="polite">
         {value}
       </span>
       <button type="button" className={btn} onClick={() => onChange(value + 1)} disabled={value >= max} aria-label="Increase quantity">
@@ -118,15 +119,15 @@ export function QuantityStepper({
 
 export function Spinner({ label = 'Loading' }: { label?: string }) {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center gap-3 text-dust" role="status">
-      <Loader2 className="size-5 animate-spin text-kiln" /> {label}…
+    <div className="flex min-h-[40vh] items-center justify-center gap-3 text-umber" role="status">
+      <Loader2 className="size-5 animate-spin text-cobalt" /> {label}…
     </div>
   );
 }
 
 export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-oxide/25 bg-oxide/5 px-4 py-3 text-sm text-oxide">
       <span>{errorMessage(error)}</span>
       {onRetry && (
         <Button size="sm" variant="outline" onClick={onRetry}>
@@ -139,8 +140,8 @@ export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => 
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
-      <p className="font-serif text-3xl text-bone">{title}</p>
+    <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line px-6 py-20 text-center">
+      <p className="font-serif text-3xl">{title}</p>
       {children}
     </div>
   );

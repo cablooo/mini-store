@@ -1,5 +1,5 @@
 export const cx = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(' ');
 
-/** Shared look for text inputs and selects on the dark theme. */
+/** Shared look for text inputs and selects. */
 export const fieldClass =
-  'w-full rounded-lg border border-line bg-raised px-3.5 py-2.5 text-[15px] text-bone placeholder:text-dust/60 transition focus:border-kiln focus:outline-none aria-invalid:border-danger';
+  'w-full rounded-xl border border-line bg-shell px-4 py-3 text-[15px] text-ink placeholder:text-umber/60 transition focus:border-cobalt focus:ring-4 focus:ring-cobalt/10 focus:outline-none focus-visible:outline-none aria-invalid:border-oxide';

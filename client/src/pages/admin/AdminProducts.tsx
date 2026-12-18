@@ -4,7 +4,7 @@ import { Pencil, Plus, Search } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { api } from '../../api';
 import { Modal } from '../../components/Modal';
-import { ProductArt } from '../../components/ProductArt';
+import { ProductImage } from '../../components/ProductImage';
 import { Button, ErrorNote, Field, Price, SelectField, Spinner } from '../../components/ui';
 import { cx, fieldClass } from '../../lib/cx';
 import { errorMessage } from '../../lib/errors';
@@ -44,11 +44,11 @@ export default function AdminProducts() {
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-serif text-5xl">Products</h1>
+        <h1 className="font-serif text-4xl font-[400] tracking-[-0.025em]">Products</h1>
         <div className="flex gap-3">
           <label className="relative">
             <span className="sr-only">Filter products</span>
-            <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-dust" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-umber" />
             <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter…" className={cx(fieldClass, 'w-48 ps-9')} />
           </label>
           <Button onClick={() => setEditing({ input: BLANK })}>
@@ -57,7 +57,7 @@ export default function AdminProducts() {
         </div>
       </header>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="overflow-hidden rounded-2xl border border-line bg-shell">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
             <thead>
@@ -71,25 +71,25 @@ export default function AdminProducts() {
             </thead>
             <tbody className="divide-y divide-line">
               {rows.map((p) => (
-                <tr key={p.id} className={cx('transition hover:bg-raised/50', !p.active && 'opacity-50')}>
+                <tr key={p.id} className={cx('transition hover:bg-sand/50', !p.active && 'opacity-50')}>
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
-                      <ProductArt art={p.art} seed={p.slug} className="size-11 shrink-0 rounded-lg" />
+                      <ProductImage art={p.art} seed={p.slug} className="size-11 shrink-0 rounded-lg" />
                       <div>
                         <p>{p.name}</p>
-                        <p className="font-mono text-xs text-dust">/{p.slug}</p>
+                        <p className="font-mono text-xs text-umber">/{p.slug}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-3 text-dust">{CATEGORIES.find((c) => c.id === p.category)?.name}</td>
+                  <td className="px-5 py-3 text-umber">{CATEGORIES.find((c) => c.id === p.category)?.name}</td>
                   <td className="px-5 py-3">
                     <Price amount={p.price} compareAt={p.compareAt} />
                   </td>
                   <td className="px-5 py-3">
-                    <span className={cx('font-mono', p.stock === 0 ? 'text-danger' : p.stock <= 5 ? 'text-butter' : '')}>{p.stock}</span>
+                    <span className={cx('font-mono', p.stock === 0 ? 'text-oxide' : p.stock <= 5 ? 'text-ochre' : '')}>{p.stock}</span>
                   </td>
                   <td className="px-5 py-3">
-                    <span className={cx('label', p.active ? '!text-sage' : '')}>{p.active ? (p.featured ? 'Live · featured' : 'Live') : 'Archived'}</span>
+                    <span className={cx('label', p.active ? '!text-celadon' : '')}>{p.active ? (p.featured ? 'Live · featured' : 'Live') : 'Archived'}</span>
                   </td>
                   <td className="px-5 py-3 text-end">
                     <button
@@ -97,7 +97,7 @@ export default function AdminProducts() {
                         const { id, createdAt: _c, ...input } = p;
                         setEditing({ id, input });
                       }}
-                      className="inline-grid size-9 place-items-center rounded-full text-dust hover:bg-raised hover:text-bone"
+                      className="inline-grid size-9 place-items-center rounded-full text-umber hover:bg-sand hover:text-ink"
                       aria-label={`Edit ${p.name}`}
                     >
                       <Pencil className="size-4" />
@@ -156,10 +156,17 @@ function ProductEditor({
   return (
     <Modal title={id ? `Edit ${initial.name}` : 'New product'} onClose={onClose}>
       <form onSubmit={submit} className="grid gap-8 md:grid-cols-[260px_1fr]">
-        {/* Live art preview + art controls */}
+        {/* Live preview: the photo if there is one, otherwise the generated drawing */}
         <div className="space-y-4">
-          <ProductArt art={form.art} seed={form.slug || form.name || 'preview'} className="aspect-square w-full rounded-2xl" />
-          <p className="label">Generated illustration</p>
+          <ProductImage art={form.art} seed={form.slug || form.name || 'preview'} className="aspect-[4/5] w-full rounded-2xl" />
+          <Field
+            label="Photo"
+            value={form.art.photo ?? ''}
+            placeholder="photos/new-mug.webp or https://…"
+            hint="Leave empty to use the drawing below."
+            onChange={(e) => setArt('photo', e.target.value.trim() || undefined)}
+          />
+          <p className="label pt-2">Drawing</p>
           <div className="grid grid-cols-2 gap-3">
             <SelectField label="Shape" value={form.art.shape} onChange={(e) => setArt('shape', e.target.value as ProductInput['art']['shape'])}>
               {SHAPES.map((s) => (
@@ -175,12 +182,12 @@ function ProductEditor({
           <div className="grid grid-cols-3 gap-3">
             {(['glaze', 'accent', 'tint'] as const).map((k) => (
               <label key={k} className="space-y-1.5">
-                <span className="label block">{k}</span>
+                <span className="label block capitalize">{k}</span>
                 <input
                   type="color"
                   value={form.art[k]}
                   onChange={(e) => setArt(k, e.target.value)}
-                  className="h-10 w-full cursor-pointer rounded-lg border border-line bg-raised p-1"
+                  className="h-10 w-full cursor-pointer rounded-lg border border-line bg-sand p-1"
                 />
               </label>
             ))}
@@ -223,15 +230,15 @@ function ProductEditor({
           </label>
           <div className="flex flex-wrap gap-6 sm:col-span-2">
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={form.active} onChange={(e) => set('active', e.target.checked)} className="size-4 accent-[var(--color-kiln)]" />
+              <input type="checkbox" checked={form.active} onChange={(e) => set('active', e.target.checked)} className="size-4 accent-[var(--color-cobalt)]" />
               Live in the shop
             </label>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={form.featured} onChange={(e) => set('featured', e.target.checked)} className="size-4 accent-[var(--color-kiln)]" />
+              <input type="checkbox" checked={form.featured} onChange={(e) => set('featured', e.target.checked)} className="size-4 accent-[var(--color-cobalt)]" />
               Featured
             </label>
           </div>
-          {error && <p className="text-sm text-danger sm:col-span-2">{error}</p>}
+          {error && <p className="text-sm text-oxide sm:col-span-2">{error}</p>}
           <div className="flex justify-end gap-3 border-t border-line pt-5 sm:col-span-2">
             <Button type="button" variant="ghost" onClick={onClose}>
               Cancel

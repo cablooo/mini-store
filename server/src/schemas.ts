@@ -60,6 +60,12 @@ export const productSchema = z.object({
     glaze: hex,
     accent: hex,
     tint: hex,
+    photo: z
+      .string()
+      .trim()
+      .max(500)
+      .regex(/^(https:\/\/\S+|[\w./-]+)$/, 'Use an https URL or a path like photos/mug.webp')
+      .optional(),
   }),
 });
 

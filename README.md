@@ -24,7 +24,7 @@ A full-stack online shop for a fictional ceramics studio. It covers a product ca
 
 **Admin ("Studio")**
 - Revenue, order count, average order and units sold, plus a 14-day revenue chart, top products and a low-stock list
-- Product editor (price, sale price, stock, details, archive or feature), including a **live preview of the generated product illustration**
+- Product editor (price, sale price, stock, details, archive or feature, photo), with a **live preview** of the product image
 - Orders table with status filter, expandable order details and status changes. Cancelling an order **restocks** its items.
 
 **Engineering details**
@@ -32,7 +32,7 @@ A full-stack online shop for a fictional ceramics studio. It covers a product ca
 - **Stock is checked and decremented in a single SQLite transaction.** If any line is short, the whole order fails and nothing changes. A `CHECK (stock >= 0)` constraint is the last line of defence.
 - Order lines store a **snapshot** of the name and price, so later catalogue edits never rewrite order history.
 - Card numbers never leave the browser. Only the brand and last four digits are sent.
-- **Generated product art.** Every product "photo" is an SVG drawn from a few parameters (shape, glaze, accent, pattern, background tint), so there are no stock images and the catalogue looks consistent. Patterns are seeded per product, so the art is stable across renders.
+- **Responsive product photos with a drawn fallback.** Photos load from Unsplash's image CDN with a `srcset`, so phones download small files and large screens get sharp ones. A product without a photo, or whose photo fails to load, falls back to an SVG drawing generated from a few parameters (shape, glaze, accent, pattern, background tint), seeded per product so it is stable across renders.
 - Admin routes and the chart library are code-split out of the storefront bundle.
 
 ## Tech stack
@@ -113,6 +113,10 @@ mini-store/
 - **An interface boundary makes a static demo cheap.** Because the checkout rules depend on a tiny `CheckoutStore` interface, the same code runs on SQLite and on `localStorage`.
 - **Generative art beats stock photos for prototypes.** Drawing products from parameters made the catalogue cohesive and let the admin editor show a live preview. I also learned that `preserveAspectRatio="slice"` matters once the art sits in non-square frames.
 - **Small checkout UX details matter most:** card number formatting, the step indicator, per-field errors, and a "use a test card" shortcut for reviewers.
+
+## Credits
+
+Photos from [Unsplash](https://unsplash.com/license), free to use under the Unsplash License, by Adam Rasheed, Annie Spratt, Raymond Petrik, TA NI, Vladimir Gladkov, TAN Erica, Shigeru Sakuma, John Vid, Prateek Katyal, Lidye, Yana Hurska, 五玄土 ORIENTO, Na visky, Tom Crew, Cami Kaos, Zakkaria Ahmed, Barney Goodman and Taylor Heery.
 
 ## License
 

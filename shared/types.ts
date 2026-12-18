@@ -21,6 +21,8 @@ export interface ProductArt {
   accent: string;
   tint: string;
   pattern: Pattern;
+  /** Product photo (a path under the client's public folder, or an https URL). The drawing is the fallback. */
+  photo?: string;
 }
 
 export interface Product {

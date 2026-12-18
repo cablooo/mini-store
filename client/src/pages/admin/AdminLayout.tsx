@@ -37,14 +37,14 @@ export default function AdminLayout() {
               className={({ isActive }) =>
                 cx(
                   'flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition',
-                  isActive ? 'bg-bone text-night' : 'text-dust hover:bg-raised hover:text-bone',
+                  isActive ? 'bg-ink text-paper' : 'text-umber hover:bg-sand hover:text-ink',
                 )
               }
             >
               <Icon className="size-4" strokeWidth={1.75} /> {label}
             </NavLink>
           ))}
-          <button onClick={logout} className="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-dust hover:bg-raised hover:text-bone lg:mt-6">
+          <button onClick={logout} className="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-umber hover:bg-sand hover:text-ink lg:mt-6">
             <LogOut className="size-4" strokeWidth={1.75} /> Sign out
           </button>
         </nav>
@@ -80,8 +80,8 @@ function AdminLogin({ onLogin }: { onLogin: (token: string) => void }) {
   return (
     <div className="mx-auto max-w-sm px-5 py-20">
       <Wordmark className="text-6xl" />
-      <h1 className="mt-6 font-serif text-4xl">Studio admin</h1>
-      <p className="mt-2 text-dust">Manage products, stock and orders.</p>
+      <h1 className="mt-8 font-serif text-4xl font-[400] tracking-[-0.025em]">Studio admin</h1>
+      <p className="mt-2 text-umber">Manage products, stock and orders.</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         <Field label="Email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field
@@ -92,7 +92,7 @@ function AdminLogin({ onLogin }: { onLogin: (token: string) => void }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        {error && <p className="text-sm text-danger">{error}</p>}
+        {error && <p className="text-sm text-oxide">{error}</p>}
         <Button type="submit" loading={busy} className="w-full">
           Sign in
         </Button>
@@ -103,9 +103,9 @@ function AdminLogin({ onLogin }: { onLogin: (token: string) => void }) {
           setEmail(DEMO_ADMIN.email);
           setPassword(DEMO_ADMIN.password);
         }}
-        className="mt-6 w-full rounded-xl border border-dashed border-line px-4 py-3 text-start text-sm text-dust hover:border-dust"
+        className="mt-6 w-full rounded-xl border border-dashed border-line px-4 py-3 text-start text-sm text-umber hover:border-umber"
       >
-        <span className="label block !text-butter">Demo account</span>
+        <span className="label block !text-ochre">Demo account</span>
         <span className="font-mono">{DEMO_ADMIN.email}</span> · <span className="font-mono">{DEMO_ADMIN.password}</span>
       </button>
     </div>

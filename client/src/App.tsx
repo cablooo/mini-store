@@ -25,9 +25,9 @@ function ScrollToTop() {
 function NotFound() {
   return (
     <div className="mx-auto max-w-md px-5 py-24 text-center">
-      <p className="font-serif text-8xl text-kiln">404</p>
-      <p className="mt-4 text-dust">That page cracked in the kiln.</p>
-      <Link to="/" className="mt-8 inline-flex h-11 items-center rounded-full bg-kiln px-6 text-night">
+      <p className="font-serif text-8xl font-[400] tracking-[-0.03em]">404</p>
+      <p className="mt-4 text-umber">That page cracked in the kiln.</p>
+      <Link to="/" className="mt-8 inline-flex h-11 items-center rounded-full bg-ink px-6 text-paper transition hover:bg-cobalt">
         Back to the shop
       </Link>
     </div>

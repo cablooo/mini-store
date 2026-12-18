@@ -119,6 +119,7 @@ export default function Shop() {
         <div className="relative isolate flex min-h-[540px] items-end overflow-hidden bg-[#8a7b6c] lg:h-[min(76vh,700px)] lg:rounded-2xl">
           <Photo src={HERO_PHOTO} sizes="(min-width: 1280px) 1216px, 100vw" className="absolute inset-0 -z-10 size-full" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-black/20 to-black/0" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/45 via-black/10 to-black/0" />
           <div className="animate-rise w-full px-6 pt-24 pb-10 text-white sm:px-10 lg:px-14 lg:pb-14">
             <p className="text-[15px] text-white/85">New batch, out of the kiln this week</p>
             <h1 className="mt-3 max-w-2xl font-serif text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[1.02] font-[400] tracking-[-0.03em]">

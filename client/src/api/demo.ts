@@ -11,10 +11,11 @@ import { computeStats, queryProducts } from '@shared/stats';
 import type { Order, Product } from '@shared/types';
 import { ADMIN_TOKEN_KEY, ApiError, type StoreApi } from './types';
 
-// v2: products gained photos, so older saved demo data is reseeded.
-const STORE_KEY = 'kiln.demo.v2';
+// Bumped whenever the seed catalogue changes (v3: product photos), so saved demo data is reseeded.
+const STORE_KEY = 'kiln.demo.v3';
 try {
   localStorage.removeItem('kiln.demo.v1');
+  localStorage.removeItem('kiln.demo.v2');
 } catch {
   // Storage can be unavailable (private mode); nothing to clean up then.
 }

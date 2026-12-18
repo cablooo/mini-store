@@ -1,0 +1,1 @@
+import{B as e,F as t,L as n,_ as r,t as i}from"./index-dHhUcNM8.js";var a=e(n(),1);function o(e,n){let{logout:o}=t(),s=i(e,n);return(0,a.useEffect)(()=>{s.error instanceof r&&s.error.status===401&&o()},[s.error,o]),s}export{o as t};
